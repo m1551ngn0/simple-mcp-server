@@ -1,0 +1,13 @@
+[project]
+name = "realtycalendar"
+version = "0.1.0"
+description = "MCP server for Google Drive with mcpo proxy and open-webui client"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp>=3.12.15",
+    "mcp[cli]>=1.14.1",
+    "mcpo>=0.0.17",
+    "pydantic>=2.11.9",
+    "pydantic-settings>=2.10.1",
+]

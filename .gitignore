@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.python-version
+
+# Virtual environments
+.venv
+uv.lock
+
+# Config files
+service-account.json
+.env
+
+# Other files
+system_prompt

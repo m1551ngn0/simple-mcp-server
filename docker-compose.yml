@@ -1,0 +1,38 @@
+services:  
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main-slim
+    container_name: open-webui
+    depends_on:
+      - mcp-server
+    volumes:
+      - open-webui:/app/backend/data
+    ports:
+      - 3000:8080
+    restart: unless-stopped
+  
+  mcp-server:
+    container_name: mcp-server
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    env_file:
+      - .env
+    ports:
+      - 8881:8881
+    volumes:
+      - ./src:/app/src
+    restart: unless-stopped
+  
+  mcpo:
+    container_name: mcpo-proxy
+    image: ghcr.io/open-webui/mcpo:main
+    depends_on:
+      - mcp-server
+    ports:
+      - 8000:8000
+    command: ["--server-type", "streamable-http", "--", "http://mcp-server:8881/mcp"]
+    restart: unless-stopped
+
+volumes:
+  open-webui: {}
