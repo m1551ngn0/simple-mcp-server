@@ -49,6 +49,7 @@ async def read_sheet(
 
 @mcp.tool(title='Get tool by cell')
 async def get_tool_from_cell(column: str, row: int) -> ServiceTool:
+    """Получить инструмент из определенной ячейки."""
     spreadsheets = await API_CLIENT.list_spreadsheets()
     return await API_CLIENT.get_cells_pair(
         spreadsheet_id=spreadsheets[0]['id'],
