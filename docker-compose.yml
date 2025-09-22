@@ -19,7 +19,7 @@ services:
     env_file:
       - .env
     ports:
-      - 8881:8881
+      - ${MCP_PORT}:${MCP_PORT}
     volumes:
       - ./src:/app/src
     restart: unless-stopped
@@ -31,7 +31,7 @@ services:
       - mcp-server
     ports:
       - 8000:8000
-    command: ["--server-type", "streamable-http", "--", "http://mcp-server:8881/mcp"]
+    command: ["--server-type", "${MCP_TRANSPORT}", "--", "http://mcp-server:${MCP_PORT}/mcp"]
     restart: unless-stopped
 
 volumes:
